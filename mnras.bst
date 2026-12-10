@@ -1147,7 +1147,6 @@ FUNCTION {techreport}
   output.year.check                                     % apalike
   format.tr.number output.nonnull
   format.btitle "title" output.check
-  format.url output
   new.block
   institution "institution" output.check
   address output
