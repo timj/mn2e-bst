@@ -93,7 +93,7 @@
 %%     This work has the LPPL maintenance status `maintained'.
 %%
 %%     The Current Maintainers of this work are T. Jenness
-%%     and Norman Gray <norman@astro.gla.ac.uk>
+%%     and Norman Gray.
 %%
 %%     This work consists of the file mnras.bst
 
