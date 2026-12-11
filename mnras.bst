@@ -27,7 +27,7 @@
 %%  Authors:
 %%     John P. Sleath (MRAO)
 %%     Tim Jenness (MRAO/JAC)
-%%     Norman Gray (Glasgow University) <norman@astro.gla.ac.uk>
+%%     Norman Gray (Glasgow University)
 %%     Oren Patashnik
 %%     Susan King
 %%     Sake J. Hogeveen
@@ -77,6 +77,9 @@
 %%     09 March 2015 (TJ):
 %%         At the request of Keith Smith this file has been renamed to be mnras.bst
 %%         to match the new naming convention for the MNRAS class file.
+%%     December 2026 (NG):
+%%         ADS may be slightly inconsistent about "ArXiv e-prints" vs "arXiv...".
+%%         A couple of minor bug fixes.
 %%
 %%  License:
 %%     This work may be distributed and/or modified under the
@@ -90,7 +93,7 @@
 %%     This work has the LPPL maintenance status `maintained'.
 %%
 %%     The Current Maintainers of this work are T. Jenness
-%%     and Norman Gray <norman@astro.gla.ac.uk>
+%%     and Norman Gray.
 %%
 %%     This work consists of the file mnras.bst
 
@@ -698,18 +701,25 @@ FUNCTION {format.page}
   if$
 }
 
-% If a paper is available as a preprint only, ADS will call the
-% journal "ArXiv e-print".  In this case MN suggests the journal
-% should be called "preprint".
+% Detect if the paper is shown as being an arXiv preprint.
+% ADS puts "ArXiv e-prints" or "arXiv e-prints" (historically inconsistently?)
+% in the journal field.
+% Test a substring of the journal, in a attempt at robustness.
+FUNCTION {is.eprint.p}
+{ journal empty$ not
+      journal #2 #12 substring$ "rXiv e-print" =
+      and
+    { #1 }
+    { #0 }
+  if$
+}
+
+% If is.eprint.p is true, MN suggests the journal should be called "preprint".
 FUNCTION {format.journal.doi}
-{ doi empty$
-    { journal "ArXiv e-prints" =
-        { "preprint" }
+{ is.eprint.p
+    { "preprint" }
+    { doi empty$
         { journal }
-      if$
-    }
-    { journal "ArXiv e-prints" =
-        { "preprint" }
         { "\mn@doi [" journal * "] {" * doi * "}" * }
       if$
     }
@@ -913,7 +923,7 @@ FUNCTION {article}
   if$
 
   % If the "journal" field is the arXiv, then print out the arXiv identifier
-  journal "ArXiv e-prints" =
+  is.eprint.p
     { format.eprint "eprint" output.check.nocomma }
     { }
   if$
@@ -1147,7 +1157,6 @@ FUNCTION {techreport}
   output.year.check                                     % apalike
   format.tr.number output.nonnull
   format.btitle "title" output.check
-  format.url output
   new.block
   institution "institution" output.check
   address output

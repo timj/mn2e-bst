@@ -2,13 +2,13 @@
 mnras.bst
 ========
 
-`mnras.bst` is the bibliography style file used for the `latex2e` Monthly
-Notices of the Royal Astronomical Society style file.  See the
+`mnras.bst` is the bibliography style file used for the `latex2e`
+_Monthly Notices of the Royal Astronomical Society_ class file.  See the
 journal's instructions for authors at [OUP][] (Sect. 6.3), and the downloadable
 files at [CTAN][].
 
-[OUP]: http://www.oxfordjournals.org/our_journals/mnras/for_authors/
-[CTAN]: http://www.tex.ac.uk/CTAN/macros/latex/contrib/mnras/
+[OUP]: https://academic.oup.com/mnras/pages/general_instructions
+[CTAN]: https://www.ctan.org/pkg/mnras
 
 Previously this file was distributed by Blackwell Scientific.
 
@@ -17,7 +17,11 @@ Style-file support
 ------------------
 
 Recent changes to the .bst file potentially require support from the
-mnras.cls class file.
+`mnras.cls` class file.
+
+The file `mnras-bst.sty` contains the definitions required to support
+the newly-generated `.bst` output.  It would be good to incorporate
+the contents of this file into the `mnras.cls` file.
 
   * The `.bst` file generates references to DOIs, and to URIs mentioned
     in the `.bib` file, but using macros `\doi` and `\url`.  The
@@ -30,9 +34,6 @@ mnras.cls class file.
     'three authors' rule using a macro `\mniiiauthor`.  These macros
     are used in citations (that is, via the `\cite` macro) and so
     outside the generated bibliography (in `.bbl`).
-
-The file `mnras-bst.sty` contains the definitions required to support
-the newly-generated `.bst` output.
 
 Currently, `mnras.bst` is configured so that (i) it incorporates the
 content of the `mnras-bst.sty` file into the generated `.bbl` file (see
@@ -56,20 +57,15 @@ and `\url` macros as follows:
     \def\url{\begingroup\def\do##1{\catcode`##1 12 }%
       \do\\\do\$\do\&\do\#\do\^\do\_\do\%\do\~ \ttfamily \urlinner}
 
-(there is a more compact alternative at the top of `mnras-bst.sty`,
-which can be used within a class file).
-
-
 Authors
 -------
 
 This style file was originally written by John Sleath and Tim Jenness
-at the Mullard Radio Astronomy Observatory in the summer of 1995. It
+at the Mullard Radio Astronomy Observatory in the summer of 1995.  It
 was derived from the `astron.bst` style file which itself was derived
 from the `apalike.bst` style file.
 
-Norman Gray (<http://nxg.me.uk> and <http://8ameter.com>)
-provided the multi-author style fixes, and the additions to the
+Norman Gray provided the multi-author style fixes, and the additions to the
 style-file to support DOIs and the MN three-author requirement.
 
 This style was originally known as `mn2e.bst` but has been renamed
